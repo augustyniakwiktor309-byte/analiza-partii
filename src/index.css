@@ -1,0 +1,70 @@
+@import "tailwindcss";
+@import "@fontsource-variable/nunito";
+
+@theme {
+  --color-bg: #312e2b;
+  --color-panel: #262421;
+  --color-panel-2: #3a3733;
+  --color-line: #48443f;
+  --color-fg: #f3f1ed;
+  --color-muted: #aca69d;
+  --color-accent: #a5d06a;
+  --color-accent-strong: #5a8a33;
+  --font-sans: "Nunito Variable", ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+  /* Moves and scores use the interface font, only bolder (see .font-mono below). */
+  --font-mono: "Nunito Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-code: ui-monospace, "Cascadia Code", Consolas, monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-bg text-fg font-sans antialiased;
+  color-scheme: dark;
+}
+
+@layer components {
+  .font-mono {
+    font-weight: 700;
+  }
+}
+
+/* Main action: green, with a darker lower edge that sinks when pressed. */
+@utility btn-primary {
+  background-color: var(--color-accent-strong);
+  color: #fff;
+  font-weight: 800;
+  box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.28);
+  transition: background-color 120ms, box-shadow 120ms;
+  &:hover:not(:disabled) {
+    background-color: #67993d;
+  }
+  &:active:not(:disabled) {
+    box-shadow: inset 0 2px 0 rgb(0 0 0 / 0.28);
+  }
+}
+
+/* Thin, dark scrollbars for the move list */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line) transparent;
+}
+
+/* Coach's beak while speaking */
+.coach-beak {
+  transform-origin: 32px 40px;
+  animation: coach-beak 0.28s ease-in-out infinite alternate;
+}
+
+@keyframes coach-beak {
+  from { transform: scaleY(0.4); }
+  to { transform: scaleY(1.5); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coach-beak { animation: none; }
+}
