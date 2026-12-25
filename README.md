@@ -15,6 +15,12 @@ oraz z API Anthropic, jeśli podasz własny klucz do opisów ruchów.
 
 Program nie jest powiązany z Chess.com ani Lichess.
 
+## Na telefonie
+
+Otwórz https://augustyniakwiktor309-byte.github.io/analiza-partii/ w przeglądarce telefonu.
+Żeby mieć ikonę na ekranie, wybierz w menu przeglądarki **Dodaj do ekranu głównego** (iPhone: Safari → Udostępnij).
+Postępy zapisują się osobno na każdym urządzeniu.
+
 ## Uruchomienie z kodu
 
 Potrzebny jest [Node.js](https://nodejs.org) (sprawdzone na wersji 24).

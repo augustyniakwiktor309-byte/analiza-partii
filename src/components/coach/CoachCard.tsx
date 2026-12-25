@@ -163,7 +163,9 @@ export function CoachCard({ review }: { review: GameReview }) {
               <p role="status" className="text-xs text-[#e3b341]">
                 {window.location.protocol === 'app:'
                   ? 'Windows nie odtworzył głosu. Sprawdź głośność i wyjście dźwięku.'
-                  : `Ta przeglądarka nie odtworzyła głosu. Otwórz aplikację w Chrome lub Edge: ${window.location.origin}`}
+                  : navigator.maxTouchPoints > 1 && window.innerWidth < 1024
+                    ? 'Telefon nie odtworzył głosu. Sprawdź głośność i tryb cichy, potem stuknij „Przeczytaj”.'
+                    : `Ta przeglądarka nie odtworzyła głosu. Otwórz aplikację w Chrome lub Edge: ${window.location.href}`}
               </p>
             )}
           </>

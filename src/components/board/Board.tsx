@@ -87,7 +87,7 @@ export function PlayBoard({ id, fen, last, orientation, onMove: playMove, hint, 
   };
 
   return (
-    <div className="relative w-full">
+    <div className="relative isolate w-full">
       <Chessboard
         options={{
           id,

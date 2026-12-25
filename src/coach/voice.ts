@@ -8,7 +8,7 @@ export const voiceSupported = typeof window !== 'undefined' && 'speechSynthesis'
 /**
  * The old sage: a deep male voice that takes its time (`rate` multiplies the one chosen in the settings).
  * Chrome turns pitch and rate into coarse steps for Windows system voices: measured with Adam, pitch 0 is about
- * 25% lower and rate 0.63 about 25% slower (0.82 changes nothing). Online "Natural" voices follow the numbers directly.
+ * 25% lower and rate 0.63 about 25% slower (0.82 changes nothing). Online "Natural" voices and phones follow the numbers directly.
  */
 const SAGE = { pitch: 0, rate: 0.63 };
 const SAGE_NATURAL = { pitch: 0.6, rate: 0.85 };
@@ -30,6 +30,16 @@ function loadVoices() {
 if (voiceSupported) {
   loadVoices();
   window.speechSynthesis.addEventListener?.('voiceschanged', loadVoices); // Chrome fills the list asynchronously
+  // iPhones stay silent until something is spoken directly from a tap; later comments may then start on their own.
+  if (/iPhone|iPad/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) {
+    const unlock = () => {
+      if (current) return;
+      const u = new SpeechSynthesisUtterance(' ');
+      u.volume = 0;
+      window.speechSynthesis.speak(u);
+    };
+    window.addEventListener('click', unlock, { once: true, capture: true });
+  }
 }
 
 const subscribe = (l: () => void) => {
@@ -55,7 +65,7 @@ export function speak(text: string): void {
   const { coachVoiceUri, coachRate, coachSage } = useSettings.getState();
   const voice = voices.find((v) => v.voiceURI === coachVoiceUri) ?? defaultVoice(voices, coachSage);
   if (voice) u.voice = voice;
-  const style = !coachSage ? { pitch: 1, rate: 1 } : voice && !voice.localService ? SAGE_NATURAL : SAGE;
+  const style = !coachSage ? { pitch: 1, rate: 1 } : voice?.localService && /^Microsoft/.test(voice.name) ? SAGE : SAGE_NATURAL;
   u.pitch = style.pitch;
   u.rate = coachRate * style.rate;
   let started = false;

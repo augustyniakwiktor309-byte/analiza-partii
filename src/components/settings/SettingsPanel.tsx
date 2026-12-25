@@ -6,6 +6,7 @@ import { clearExplanations } from '../../llm/cache';
 import { LLM_MODELS, type LlmModel } from '../../llm/models';
 import { useLlmSettings } from '../../state/llmSettings';
 
+const SOURCE_URL = 'https://github.com/augustyniakwiktor309-byte/analiza-partii';
 const OPEN_SETTINGS_EVENT = 'chess-review:open-settings';
 
 /** Opens the settings popover from anywhere (e.g. "add your API key" hint). */
@@ -112,6 +113,21 @@ function SettingsPanel() {
       </button>
 
       <LlmSettings />
+
+      <p className="border-t border-line pt-3 text-xs text-muted">
+        Licencja GNU GPL v3+, bez gwarancji.{' '}
+        <a href={SOURCE_URL} target="_blank" rel="noreferrer" className="text-accent underline">
+          Kod źródłowy
+        </a>
+        {window.location.protocol !== 'app:' && (
+          <>
+            {' · '}
+            <a href={`${import.meta.env.BASE_URL}licencje.txt`} target="_blank" rel="noreferrer" className="text-accent underline">
+              Licencje
+            </a>
+          </>
+        )}
+      </p>
     </div>
   );
 }
@@ -137,7 +153,8 @@ function CoachSettings() {
       />
       {voices.length === 0 ? (
         <p className="text-xs text-muted">
-          Ta przeglądarka nie ma polskiego głosu. W Windows dodasz go w: Ustawienia → Czas i język → Mowa.
+          Ta przeglądarka nie ma polskiego głosu. W Windows dodasz go w: Ustawienia → Czas i język → Mowa. Na telefonie:
+          w ustawieniach zamiany tekstu na mowę.
         </p>
       ) : (
         <div>

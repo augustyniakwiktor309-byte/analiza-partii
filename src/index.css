@@ -33,6 +33,20 @@ body {
   }
 }
 
+/* Keep clear of the notch and the home bar when opened from a phone's home screen. */
+body {
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+/* iPhones zoom the page into any field with text smaller than 16px. */
+@media (pointer: coarse) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
 /* Main action: green, with a darker lower edge that sinks when pressed. */
 @utility btn-primary {
   background-color: var(--color-accent-strong);
